@@ -1,0 +1,24 @@
+services:
+  library-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: library-api
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=development
+    volumes:
+      - ./src:/app/src
+      - db-volume:/app/data
+    restart: unless-stopped
+    networks:
+      - library-network
+
+networks:
+  library-network:
+    driver: bridge
+
+volumes:
+  db-volume:
